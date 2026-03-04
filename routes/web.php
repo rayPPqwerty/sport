@@ -1,0 +1,42 @@
+<?php
+
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\WebController;
+
+Route::get('/', [WebController::class, 'index'])->name('home');
+Route::get('/catalog', [WebController::class, 'catalog'])->name('catalog');
+Route::get('/product/{id}', [WebController::class, 'showProduct'])->name('product.show');
+Route::get('/geo', [WebController::class, 'geo'])->name('geo');
+Route::get('/contacts', [WebController::class, 'contacts'])->name('contacts');
+Route::get('/cart', [WebController::class, 'cartIndex'])->name('cart.index');
+Route::post('/cart/add/{id}', [WebController::class, 'cartAdd'])->name('cart.add');
+Route::patch('/cart/update', [WebController::class, 'cartUpdate'])->name('cart.update');
+Route::delete('/cart/remove/{id}', [WebController::class, 'cartRemove'])->name('cart.remove');
+Route::get('/checkout', [WebController::class, 'checkout'])->name('checkout');
+Route::post('/checkout', [WebController::class, 'placeOrder'])->name('checkout.place');
+Route::get('/profile', [WebController::class, 'profile'])->name('profile');
+Route::get('/admin', [WebController::class, 'adminIndex'])->name('admin.index');
+Route::get('/admin/products', [WebController::class, 'adminProducts'])->name('admin.products');
+Route::get('/admin/products/create', [WebController::class, 'adminProductCreate'])->name('admin.product.create');
+Route::post('/admin/products', [WebController::class, 'adminProductStore'])->name('admin.product.store');
+Route::get('/admin/products/{id}/edit', [WebController::class, 'adminProductEdit'])->name('admin.product.edit');
+Route::post('/admin/products/{id}', [WebController::class, 'adminProductUpdate'])->name('admin.product.update');
+Route::post('/admin/products/{id}/delete', [WebController::class, 'adminProductDelete'])->name('admin.product.delete');
+Route::get('/admin/categories', [WebController::class, 'adminCategories'])->name('admin.categories');
+Route::post('/admin/categories', [WebController::class, 'adminCategoryStore'])->name('admin.category.store');
+Route::post('/admin/categories/{id}', [WebController::class, 'adminCategoryUpdate'])->name('admin.category.update');
+Route::post('/admin/categories/{id}/delete', [WebController::class, 'adminCategoryDelete'])->name('admin.category.delete');
+Route::get('/admin/brands', [WebController::class, 'adminBrands'])->name('admin.brands');
+Route::get('/admin/brands/create', [WebController::class, 'adminBrandCreate'])->name('admin.brand.create');
+Route::post('/admin/brands', [WebController::class, 'adminBrandStore'])->name('admin.brand.store');
+Route::get('/admin/brands/{id}/edit', [WebController::class, 'adminBrandEdit'])->name('admin.brand.edit');
+Route::post('/admin/brands/{id}', [WebController::class, 'adminBrandUpdate'])->name('admin.brand.update');
+Route::post('/admin/brands/{id}/delete', [WebController::class, 'adminBrandDelete'])->name('admin.brand.delete');
+Route::get('/admin/orders', [WebController::class, 'adminOrders'])->name('admin.orders');
+Route::get('/admin/orders/{id}', [WebController::class, 'adminOrderShow'])->name('admin.order.show');
+Route::post('/admin/orders/{id}/status', [WebController::class, 'adminOrderUpdateStatus'])->name('admin.order.status');
+Route::get('/admin/users', [WebController::class, 'adminUsers'])->name('admin.users');
+Route::get('/admin/users/{id}/edit', [WebController::class, 'adminUserEdit'])->name('admin.user.edit');
+Route::post('/admin/users/{id}', [WebController::class, 'adminUserUpdate'])->name('admin.user.update');
+Auth::routes();
